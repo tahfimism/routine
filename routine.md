@@ -6,260 +6,109 @@
 
 ## 1. General Metadata
 
-- **Course Cycle:** 2nd Year 1st Term
-    
+- **Course Cycle:** 2nd Year 2nd Term
 - **Academic Year:** 2025 – 2026
-    
-- **Class Commencement Date:** 12/07/2026
-    
-- **Assigned Classroom:** ECE-102
-    
-- **Revision Date of Routine:** 07.07.2026
-    
+- **Class Commencement Date:** 13/12/2026
+- **Assigned Classrooms:** ECE-105 (default), ECE-102 (marked with `*`)
+- **Groups:** Group A (`2409001–2409030`), Group B (`2409031–2409060`)
+- **Revision Date of Routine:** 03.12.2026
 
 ## 2. Weekly Day-by-Day Schedule List
 
 ### Sunday
 
-- **08:50 AM – 09:40 AM** (2nd Period)
-    
-    **ECE 2101** – Electronic Devices & Circuits I (Theory)
-    
-    _Instructor:_ Ms. Aysha Tabassum (AT)
-    
-- **09:40 AM – 10:30 AM** (3rd Period)
-    
-    **ECE 2107** – Electromagnetic Fields & Waves (Theory)
-    
-    _Instructors:_ Prof. Dr. Sheikh Md. Rahul Islam (RI), Mr. Minhajul Islam Annob (MI)
-    
-- **10:30 AM – 10:40 AM**
-    
-    _Mid-Session Break_
-    
-- **11:30 AM – 01:10 PM** (5th & 6th Period)
-    
-    **ME 2110** – Mechanical Engineering Sessional (Sessional)
-    
-    _Instructors:_ Prof. Dr. Md. Shahidul Islam (MSI) + Mr. Al Muttaki Billah (AMB)
-    
-    _Demographic:_ Group A & Group B
-    
-- **01:10 PM – 02:30 PM**
-    
-    _Lunch / Prayer Break_
-    
+- **10:40 AM – 11:30 AM** (4th Period) — Room: ECE-105
+  **Math 2209** – Complex Variables, Statistics and Special Functions (Theory)
+  _Instructor:_ Prof. Dr. Alhaz Uddin (AU)
+
+- **11:30 AM – 12:20 PM** (5th Period) — Room: ECE-105
+  **ECE 2203** – Microprocessors and Microcomputers (Theory)
+  _Instructor:_ Ms. Shafrin Sultana (SS)
+
+- **12:20 PM – 01:10 PM** (6th Period) — Room: ECE-105
+  **CSE 2209** – Data Structures and Algorithm (Theory)
+  _Instructors:_ Ms. Laila Arjumand Zannat (LAZ), Ms. Mst. Sadia Islam (SI)
+
+- **02:30 PM – 05:00 PM** (7th, 8th & 9th Period) — Room: ECE-105
+  **ECE 2200** – Electronic Circuits Design Laboratory (Sessional, Group A/B)
+  _Instructors:_ Mr. Nawaz Talukder Sanglap (NTS), Ms. Shafrin Sultana (SS)
 
 ### Monday
 
-- **10:30 AM – 10:40 AM**
-    
-    _Mid-Session Break_
-    
-- **10:40 AM – 11:30 AM** (4th Period)
-    
-    **ECE 2107** – Electromagnetic Fields & Waves (Theory)
-    
-    _Instructor:_ Prof. Dr. Sheikh Md. Rahul Islam (RI)
-    
-- **11:30 AM – 12:20 PM** (5th Period)
-    
-    **Math 2109** – Fourier Analysis & Laplace Transform (Theory)
-    
-    _Instructor:_ Mr. S.M. Arif Hossen (AH)
-    
-- **12:20 PM – 01:10 PM** (6th Period)
-    
-    **ECE 2101** – Electronic Devices & Circuits I (Theory)
-    
-    _Instructors:_ Ms. Shafrin Sultana (SS) / Ms. Aysha Tabassum (AT)
-    
-- **01:10 PM – 02:30 PM**
-    
-    _Lunch / Prayer Break_
-    
-- **02:30 PM – 05:00 PM** (7th, 8th & 9th Period)
-    
-    **ECE 2104** – Digital Electronics Sessional (Sessional)
-    
-    _Instructors:_ Prof. Dr. Md. Foisal Hossain (FH) + Prof. Dr. Sk. Shariful Alam (SSA)
-    
-    _Demographic:_ Group A & Group B
-    
+- **08:00 AM – 10:30 AM** (1st, 2nd & 3rd Period) — Room: ECE-105
+  **EEE 2210** – Electrical Drives & Instrumentation Laboratory (Sessional, Group A/B)
+  _Instructors:_ Mr. Sajjad Hossain (SH), Mr. Md. Al Imran Fahim (AIF)
+
+- **10:40 AM – 11:30 AM** (4th Period) — Room: ECE-102
+  **CSE 2209\*** – Data Structures and Algorithm (Theory)
+  _Instructor:_ Ms. Laila Arjumand Zannat (LAZ)
+
+- **11:30 AM – 12:20 PM** (5th Period) — Room: ECE-102
+  **Math 2209\*** – Complex Variables, Statistics and Special Functions (Theory)
+  _Instructors:_ Prof. Dr. Alhaz Uddin (AU), Ms. Mst. Munny Khatun (MK)
+
+- **12:20 PM – 01:10 PM** (6th Period) — Room: ECE-102
+  **ECE 2201\*** – Analog Communications (Theory)
+  _Instructor:_ Prof. Dr. Monir Hossen (MH)
+
+- **02:30 PM – 05:00 PM** (7th, 8th & 9th Period) — Room: ECE-105
+  **ECE 2204** – Microprocessors and Microcomputers Laboratory (Sessional, Group A/B)
+  _Instructors:_ Mr. Nawaz Talukder Sanglap (NTS), Ms. Shafrin Sultana (SS)
 
 ### Tuesday
 
-- **09:40 AM – 10:30 AM** (3rd Period)
-    
-    **ECE 2103** – Digital Electronics (Theory)
-    
-    _Instructor:_ Prof. Dr. Md. Foisal Hossain (FH)
-    
-- **10:30 AM – 10:40 AM**
-    
-    _Mid-Session Break_
-    
-- **10:40 AM – 11:30 AM** (4th Period)
-    
-    **ECE 2105** – Network Analysis & Synthesis (Theory)
-    
-    _Instructor:_ Mr. Mushfiquar Rahman Masuk (MRM)
-    
-- **11:30 AM – 12:20 PM** (5th Period)
-    
-    **ECE 2107** – Electromagnetic Fields & Waves (Theory)
-    
-    _Instructor:_ Mr. Minhajul Islam Annob (MI)
-    
-- **12:20 PM – 01:10 PM** (6th Period)
-    
-    **Math 2109** – Fourier Analysis & Laplace Transform (Theory)
-    
-    _Instructors:_ Mr. S.M. Arif Hossen (AH) / Mr. Md. Shakil Hossain (SH)
-    
-- **01:10 PM – 02:30 PM**
-    
-    _Lunch / Prayer Break_
-    
+- **10:40 AM – 11:30 AM** (4th Period) — Room: ECE-102
+  **EEE 2209\*** – Electrical Drives and Instrumentation (Theory)
+  _Instructor:_ Mr. Sajjad Hossain (SH)
+
+- **11:30 AM – 12:20 PM** (5th Period) — Room: ECE-102
+  **Math 2209\*** – Complex Variables, Statistics and Special Functions (Theory)
+  _Instructor:_ Ms. Mst. Munny Khatun (MK)
+
+- **12:20 PM – 01:10 PM** (6th Period) — Room: ECE-102
+  **ECE 2203\*** – Microprocessors and Microcomputers (Theory)
+  _Instructor:_ Mr. Nawaz Talukder Sanglap (NTS)
+
+- **02:30 PM – 05:00 PM** (7th, 8th & 9th Period) — Room: ECE-105
+  **ECE 2202** – Analog Communications Laboratory (Sessional, Group A)
+  _Instructors:_ Prof. Dr. Monir Hossen (MH), Mr. Md. Minhajul Islam Arnab (MI)
+
+- **02:30 PM – 05:00 PM** (7th, 8th & 9th Period) — Room: ECE-105
+  **CSE 2210** – Data Structures and Algorithm Laboratory (Sessional, Group B)
+  _Instructors:_ Mr. Md. Ashikul Islam (AI), Ms. Mst. Sadia Islam (SI)
 
 ### Wednesday
 
-- **08:00 AM – 10:30 AM** (1st, 2nd & 3rd Period)
-    
-    **CSE 2100** – Software Development Sessional (Sessional)
-    
-    _Instructors:_ Ms. Aysha Tabassum (AT) + Ms. Mst. Sadia Islam (SI)
-    
-    _Demographic:_ Group A & Group B
-    
-- **10:30 AM – 10:40 AM**
-    
-    _Mid-Session Break_
-    
-- **11:30 AM – 12:20 PM** (5th Period)
-    
-    **ECE 2103** – Digital Electronics (Theory)
-    
-    _Instructors:_ Prof. Dr. Md. Foisal Hossain (FH) / Prof. Dr. Sk. Shariful Alam (SSA)
-    
-- **12:20 PM – 01:10 PM** (6th Period)
-    
-    **ECE 2105** – Network Analysis & Synthesis (Theory)
-    
-    _Instructor:_ Mr. Nawaz Talukder Sanglap (NTS)
-    
-- **01:10 PM – 02:30 PM**
-    
-    _Lunch / Prayer Break_
-    
-- **02:30 PM – 05:00 PM** (7th, 8th & 9th Period)
-    
-    **ECE 2104** – Digital Electronics Sessional (Sessional)
-    
-    _Instructors:_ Prof. Dr. Md. Foisal Hossain (FH) + Prof. Dr. Sk. Shariful Alam (SSA)
-    
-    _Demographic:_ Group A & Group B
-    
+- **10:40 AM – 11:30 AM** (4th Period) — Room: ECE-105
+  **ECE 2201** – Analog Communications (Theory)
+  _Instructors:_ Prof. Dr. Monir Hossen (MH), Mr. Md. Minhajul Islam Arnab (MI)
+
+- **11:30 AM – 12:20 PM** (5th Period) — Room: ECE-105
+  **ECE 2203** – Microprocessors and Microcomputers (Theory)
+  _Instructors:_ Mr. Nawaz Talukder Sanglap (NTS), Ms. Shafrin Sultana (SS)
+
+- **12:20 PM – 01:10 PM** (6th Period) — Room: ECE-105
+  **EEE 2209** – Electrical Drives and Instrumentation (Theory)
+  _Instructors:_ Mr. Md. Alamgir Hossain (AH), Mr. Sajjad Hossain (SH)
+
+- **02:30 PM – 05:00 PM** (7th, 8th & 9th Period) — Room: ECE-105
+  **ECE 2202** – Analog Communications Laboratory (Sessional, Group B)
+  _Instructors:_ Prof. Dr. Monir Hossen (MH), Mr. Md. Minhajul Islam Arnab (MI)
 
 ### Thursday
 
-- **09:40 AM – 10:30 AM** (3rd Period)
-    
-    **ECE 2105** – Network Analysis & Synthesis (Theory)
-    
-    _Instructors:_ Mr. Mushfiquar Rahman Masuk (MRM) / Mr. Nawaz Talukder Sanglap (NTS)
-    
-- **10:30 AM – 10:40 AM**
-    
-    _Mid-Session Break_
-    
-- **10:40 AM – 11:30 AM** (4th Period)
-    
-    **ECE 1205** – Electronic Circuits & Systems (Theory)
-    
-    _Instructor:_ Ms. Shafrin Sultana (SS)
-    
-- **11:30 AM – 12:20 PM** (5th Period)
-    
-    **ECE 2101** – Electronic Devices & Circuits I (Theory)
-    
-    _Instructor:_ Ms. Shafrin Sultana (SS)
-    
-- **12:20 PM – 01:10 PM** (6th Period)
-    
-    **Math 2109** – Fourier Analysis & Laplace Transform (Theory)
-    
-    _Instructor:_ Mr. Md. Shakil Hossain (SH)
-    
-- **01:10 PM – 02:30 PM**
-    
-    _Lunch / Prayer Break_
-    
-- **02:30 PM – 04:10 PM** (7th & 8th Period)
-    
-    **ECE 2102** – Electronic Devices & Circuits I Sessional (Sessional)
-    
-    _Instructors:_ Ms. Shafrin Sultana (SS) + Ms. Aysha Tabassum (AT)
-    
-    _Demographic:_ Group A & Group B
-    
-    _Note: Overlaps with ECE 2108 from 03:20 PM to 04:10 PM._
-    
-- **03:20 PM – 05:00 PM** (8th & 9th Period)
-    
-    **ECE 2108** – Numerical Analysis & Statistics Sessional (Sessional)
-    
-    _Instructors:_ Prof. Dr. Sheikh Md. Rahul Islam (RI) + Mr. Minhajul Islam Annob (MI)
-    
-    _Demographic:_ Group A & Group B
-    
-    _Note: Overlaps with ECE 2102 from 03:20 PM to 04:10 PM._
-    
+- **08:00 AM – 08:50 AM** (1st Period) — Room: ECE-105
+  **CSE 2209** – Data Structures and Algorithm (Theory)
+  _Instructor:_ Ms. Mst. Sadia Islam (SI)
 
-## 3. Teacher Directory Index
+- **08:50 AM – 09:40 AM** (2nd Period) — Room: ECE-105
+  **ECE 2201** – Analog Communications (Theory)
+  _Instructor:_ Mr. Md. Minhajul Islam Arnab (MI)
 
-- **FH** – Prof. Dr. Md. Foisal Hossain
-    
-- **SSA** – Prof. Dr. Sk. Shariful Alam
-    
-- **RI** – Prof. Dr. Sheikh Md. Rahul Islam
-    
-- **MRM** – Mr. Mushfiquar Rahman Masuk
-    
-- **NTS** – Mr. Nawaz Talukder Sanglap
-    
-- **MI** – Mr. Minhajul Islam Annob
-    
-- **SS** – Ms. Shafrin Sultana
-    
-- **AT** – Ms. Aysha Tabassum
-    
-- **MSI** – Prof. Dr. Md. Shahidul Islam
-    
-- **AMB** – Mr. Al Muttaki Billah
-    
-- **SI** – Ms. Mst. Sadia Islam
-    
-- **AH** – Mr. S.M. Arif Hossen
-    
-- **SH** – Mr. Md. Shakil Hossain
-    
+- **09:40 AM – 10:30 AM** (3rd Period) — Room: ECE-105
+  **EEE 2209** – Electrical Drives and Instrumentation (Theory)
+  _Instructor:_ Mr. Md. Alamgir Hossain (AH)
 
-## 4. Academic Cohort Group Demographics
-
-For divided laboratory schedules:
-
-- **Group-A:** Roll range `2409001` to `2409030`
-    
-- **Group-B:** Roll range `2409031` to `2409060`
-    
-
-## 5. Official Verification Authority
-
-- **Signatory:** Prof. Dr. Monir Hossen
-    
-- **Title:** Head of the Department, Electronics and Communication Engineering
-    
-- **Institution:** Khulna University of Engineering & Technology, Bangladesh
-    
-- **Signature Date:** 07.07.2026
+- **10:40 AM – 01:10 PM** (4th, 5th & 6th Period) — Room: ECE-105
+  **CSE 2210** – Data Structures and Algorithm Laboratory (Sessional, Group A)
+  _Instructors:_ Mr. Md. Ashikul Islam (AI), Ms. Mst. Sadia Islam (SI)

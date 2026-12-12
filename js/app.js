@@ -262,7 +262,7 @@ window.addEventListener('DOMContentLoaded', () => {
             const confirmImport = confirm(`Import ${Object.keys(importedData).length} days of schedule overrides?`);
             if (confirmImport) {
                 // Merge into current routine's overrides
-                const currentRoutineId = localStorage.getItem('active_routine_id') || 'ece21';
+                const currentRoutineId = localStorage.getItem('active_routine_id') || 'ece22';
                 if (!overridesData[currentRoutineId]) overridesData[currentRoutineId] = {};
 
                 for (const date in importedData) {
@@ -284,7 +284,7 @@ window.addEventListener('DOMContentLoaded', () => {
     const rParam = urlParams.get('r');
     
     const routinesList = Object.values(routines);
-    const defaultRoutine = routinesList[0] || { id: 'ece21', data: {} };
+    const defaultRoutine = routinesList[0] || { id: 'ece22', data: {} };
     
     let targetRoutine = null;
     if (rParam) {

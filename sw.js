@@ -1,4 +1,4 @@
-const CACHE_NAME = 'routine-cache-v11';
+const CACHE_NAME = 'routine-cache-v13';
 const ASSETS = [
     './',
     './index.html',
