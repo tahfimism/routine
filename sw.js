@@ -1,4 +1,4 @@
-const CACHE_NAME = 'routine-cache-v14';
+const CACHE_NAME = 'routine-cache-v15';
 const META_CACHE_NAME = 'routine-meta-v1';
 const ALERT_CONFIG_URL = '/__routine_alert_config__.json';
 const SENT_ALERTS_URL = '/__routine_sent_alerts__.json';
