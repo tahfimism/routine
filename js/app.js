@@ -1,6 +1,7 @@
 let currentDayTab = "Sun";
 let currentViewMode = "daily"; // "daily" or "weekly"
 let realTimeInterval = null;
+let nextAlertTimeout = null;
 
 // Registry reference variables
 let activeRoutineId = 'ece_2_1';
@@ -604,6 +605,10 @@ function parseRange(rangeStr) {
 // Routine Intelligence - Ongoing Class and Countdown Banner Tracker
 function startRealTimeTracker() {
     updateRealTimeStatus();
+    syncScheduleToSW();
+    if (notificationsEnabled) {
+        registerPeriodicAlertSync();
+    }
     // Poll updates every 30 seconds
     if (realTimeInterval) clearInterval(realTimeInterval);
     realTimeInterval = setInterval(updateRealTimeStatus, 30000);
@@ -1255,6 +1260,9 @@ function saveAlertTime(min) {
             }
         }
     });
+
+    checkUpcomingClassAlerts();
+    syncScheduleToSW();
 }
 
 function toggleVacationMode() {
@@ -1268,6 +1276,7 @@ function toggleVacationMode() {
 
     // Force UI refresh for live tracking
     updateRealTimeStatus();
+    syncScheduleToSW();
     if (currentViewMode === 'daily') renderDaySchedule(currentDayTab);
     else renderWeeklyGrid();
 }
@@ -1747,6 +1756,7 @@ function selectRoutine(id) {
 
     // Re-initialize day selection and rendering
     setupInitialDay();
+    syncScheduleToSW();
 
     if (currentViewMode === 'weekly') {
         renderWeeklyGrid();
@@ -1965,11 +1975,15 @@ async function toggleNotifications() {
     updateNotificationUI();
 
     if (notificationsEnabled) {
+        const offset = Number.isFinite(alertTimeOffset) && alertTimeOffset > 0 ? alertTimeOffset : 10;
         showNotification("Class Alerts Enabled", {
-            body: "We will notify you 10 minutes before your classes start.",
+            body: `We will notify you ${offset} minutes before your classes start.`,
             tag: "alert-config"
         });
+        checkUpcomingClassAlerts();
+        registerPeriodicAlertSync();
     }
+    syncScheduleToSW();
 }
 
 function updateNotificationUI() {
@@ -2004,68 +2018,138 @@ function showNotification(title, options) {
         ...options
     };
 
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.ready.then((registration) => {
-            registration.showNotification(title, defaultOptions);
-        }).catch(() => {
+    const showFallback = () => {
+        try {
             new Notification(title, defaultOptions);
-        });
+        } catch (e) {
+            console.warn('Notification fallback failed:', e);
+        }
+    };
+
+    if ('serviceWorker' in navigator) {
+        const readyWithTimeout = Promise.race([
+            navigator.serviceWorker.ready,
+            new Promise((_, reject) => setTimeout(() => reject(new Error('SW ready timeout')), 1500))
+        ]);
+        readyWithTimeout
+            .then((registration) => {
+                if (registration && typeof registration.showNotification === 'function') {
+                    return registration.showNotification(title, defaultOptions);
+                }
+                showFallback();
+            })
+            .catch(showFallback);
     } else {
-        new Notification(title, defaultOptions);
+        showFallback();
+    }
+}
+
+async function registerPeriodicAlertSync() {
+    if (!('serviceWorker' in navigator)) return;
+    try {
+        const reg = await navigator.serviceWorker.ready;
+        if ('periodicSync' in reg) {
+            await reg.periodicSync.register('check-class-alerts', {
+                minInterval: 15 * 60 * 1000
+            });
+        }
+    } catch (e) {
+        // periodicSync is optional and only available in installed PWAs on supported browsers
+    }
+}
+
+function syncScheduleToSW() {
+    if (!('serviceWorker' in navigator) || !currentRoutine) return;
+    const payload = {
+        type: 'SYNC_ALERT_CONFIG',
+        config: {
+            notificationsEnabled,
+            vacationMode,
+            alertTimeOffset: Number.isFinite(alertTimeOffset) && alertTimeOffset > 0 ? alertTimeOffset : 10,
+            routineData: currentRoutine.data || {},
+            overrides: (overridesData && overridesData[activeRoutineId]) ? overridesData[activeRoutineId] : {}
+        }
+    };
+    const postToSW = (sw) => {
+        if (sw) sw.postMessage(payload);
+    };
+    if (navigator.serviceWorker.controller) {
+        postToSW(navigator.serviceWorker.controller);
+    } else {
+        navigator.serviceWorker.ready.then((reg) => postToSW(reg.active)).catch(() => {});
     }
 }
 
 function checkUpcomingClassAlerts() {
-    if (!notificationsEnabled || Notification.permission !== "granted" || !currentRoutine) return;
+    if (nextAlertTimeout) {
+        clearTimeout(nextAlertTimeout);
+        nextAlertTimeout = null;
+    }
+
+    if (!notificationsEnabled || vacationMode || Notification.permission !== "granted" || !currentRoutine) return;
 
     const now = new Date();
     const dayMap = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const currentDay = dayMap[now.getDay()];
     const currentMin = now.getHours() * 60 + now.getMinutes();
+    const effectiveOffset = Number.isFinite(alertTimeOffset) && alertTimeOffset > 0 ? alertTimeOffset : 10;
 
     const dateStr = `${now.getFullYear()}-${(now.getMonth() + 1).toString().padStart(2, '0')}-${now.getDate().toString().padStart(2, '0')}`;
     const dayClasses = getEffectiveClassesForDay(currentDay, dateStr);
 
     let notificationStateChanged = false;
+    let nextTriggerInMin = Infinity;
 
     dayClasses.forEach(cls => {
         const range = parseRange(cls.time);
         if (!range) return;
 
         const minutesDiff = range.startMin - currentMin;
-        const roomStr = cls.room || 'ECE-102';
+        const roomStr = cls.room || 'ECE-105';
 
         // 1. Alert before class start (range check accounting for background throttling)
-        if (minutesDiff <= alertTimeOffset && minutesDiff > 0) {
-            const alertKey = `${dateStr}_${cls.code}_offset`;
+        if (minutesDiff <= effectiveOffset && minutesDiff > 0) {
+            const alertKey = `${dateStr}_${cls.code}_${range.startMin}_offset`;
             if (!sentNotifications[alertKey]) {
                 sentNotifications[alertKey] = true;
                 notificationStateChanged = true;
                 showNotification(`Class starts in ${minutesDiff} minute${minutesDiff === 1 ? '' : 's'}!`, {
                     body: `${cls.code} ${cls.name ? `- ${cls.name}` : ''} in Room ${roomStr} starts at ${range.startStr}.`,
-                    tag: `class-offset-${cls.code}`,
+                    tag: `class-offset-${cls.code}-${range.startMin}`,
                     requireInteraction: true
                 });
             }
+        } else if (minutesDiff > effectiveOffset) {
+            nextTriggerInMin = Math.min(nextTriggerInMin, minutesDiff - effectiveOffset);
         }
 
         // 2. Alert at class start (range check up to 5 minutes past start time)
         if (minutesDiff <= 0 && minutesDiff >= -5) {
-            const alertKey = `${dateStr}_${cls.code}_start`;
+            const alertKey = `${dateStr}_${cls.code}_${range.startMin}_start`;
             if (!sentNotifications[alertKey]) {
                 sentNotifications[alertKey] = true;
                 notificationStateChanged = true;
                 showNotification(`Class starting now!`, {
                     body: `${cls.code} ${cls.name ? `- ${cls.name}` : ''} is starting in Room ${roomStr}.`,
-                    tag: `class-start-${cls.code}`,
+                    tag: `class-start-${cls.code}-${range.startMin}`,
                     requireInteraction: true
                 });
             }
+        } else if (minutesDiff > 0) {
+            nextTriggerInMin = Math.min(nextTriggerInMin, minutesDiff);
         }
     });
 
     if (notificationStateChanged) {
         localStorage.setItem('sent_notifications', JSON.stringify(sentNotifications));
+    }
+
+    // Schedule an exact timeout for the next upcoming alert boundary
+    if (Number.isFinite(nextTriggerInMin) && nextTriggerInMin > 0) {
+        const msUntilNextMin = ((nextTriggerInMin - 1) * 60 + (60 - now.getSeconds())) * 1000 + 250;
+        nextAlertTimeout = setTimeout(() => {
+            checkUpcomingClassAlerts();
+        }, Math.max(1000, msUntilNextMin));
     }
 }
 
