@@ -11,6 +11,7 @@ let currentRoutine = null;
 let notificationsEnabled = localStorage.getItem('notifications_enabled') === 'true';
 let alertTimeOffset = parseInt(localStorage.getItem('alert_time_offset') || '10', 10);
 let vacationMode = localStorage.getItem('vacation_mode') === 'true';
+let highlightBackToBack = localStorage.getItem('highlight_back_to_back') !== 'false';
 let sentNotifications = {};
 try {
     const saved = localStorage.getItem('sent_notifications');
@@ -876,10 +877,16 @@ function renderDaySchedule(dayKey) {
             }
         }
 
-        // Apply dynamic highlighting classes for live ongoing card
-        const cardBorderTheme = isLive 
-            ? 'border-emerald-500/50 dark:border-emerald-500/40 bg-emerald-50/10 dark:bg-emerald-950/5 ring-1 ring-emerald-500/10 shadow-md'
-            : 'border-cream-border dark:border-charcoal-border hover:border-neutral-300 dark:hover:border-neutral-700';
+        // Check if this class repeats tomorrow with a matching (or unspecified) teacher
+        const isBackToBack = highlightBackToBack && isClassRepeatedTomorrow(dayKey, cls);
+
+        // Apply dynamic highlighting classes for live ongoing card or back-to-back study cue
+        let cardBorderTheme = 'border-cream-border dark:border-charcoal-border hover:border-neutral-300 dark:hover:border-neutral-700';
+        if (isLive) {
+            cardBorderTheme = 'border-emerald-500/50 dark:border-emerald-500/40 bg-emerald-50/10 dark:bg-emerald-950/5 ring-1 ring-emerald-500/10 shadow-md';
+        } else if (isBackToBack) {
+            cardBorderTheme = 'border-amber-400/55 dark:border-amber-500/35 bg-amber-50/20 dark:bg-amber-950/10 hover:border-amber-400/80 dark:hover:border-amber-500/55';
+        }
 
         // Render card layout (displays code + title)
         timeline.innerHTML += `
@@ -892,9 +899,10 @@ function renderDaySchedule(dayKey) {
                             </span>
                         </div>
                         <div>
-                            <h3 class="text-sm font-bold text-cream-text dark:text-charcoal-text leading-tight flex items-center gap-1.5">
+                            <h3 class="text-sm font-bold text-cream-text dark:text-charcoal-text leading-tight flex flex-wrap items-center gap-1.5">
                                 ${cls.name ? `${cls.code} &bull; ${cls.name}` : cls.code}
                                 ${isLive ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-live" title="Live ongoing class"></span>` : ''}
+                                ${isBackToBack ? `<span class="inline-block px-1.5 py-0.5 text-[9px] font-semibold rounded text-amber-700 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-900/30" title="This course also appears tomorrow with the same or unspecified instructor">Also tomorrow</span>` : ''}
                             </h3>
                             <p class="text-xs text-cream-muted dark:text-charcoal-muted mt-1 font-medium">
                                 ${cls.instructors && cls.instructors.length > 0 ? `Instructors: ${cls.instructors.join(' &bull; ')}` : 'Instructors: N/A'}
@@ -1223,6 +1231,12 @@ function openUserSettingsModal() {
         vacToggle.checked = vacationMode;
     }
 
+    // Update back-to-back study cue toggle UI
+    const b2bToggle = document.getElementById('back-to-back-toggle');
+    if (b2bToggle) {
+        b2bToggle.checked = highlightBackToBack;
+    }
+
     const modal = document.getElementById('user-settings-modal');
     modal.classList.remove('hidden');
     modal.offsetHeight; // force reflow
@@ -1277,6 +1291,45 @@ function toggleVacationMode() {
     // Force UI refresh for live tracking
     updateRealTimeStatus();
     syncScheduleToSW();
+    if (currentViewMode === 'daily') renderDaySchedule(currentDayTab);
+    else renderWeeklyGrid();
+}
+
+function normalizeCourseCode(code) {
+    return (code || '').replace(/c$/i, '').trim().toUpperCase();
+}
+
+function isClassRepeatedTomorrow(dayKey, cls) {
+    if (!currentRoutine || !cls || !cls.code) return false;
+    const weekOrder = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const idx = weekOrder.indexOf(dayKey);
+    if (idx === -1) return false;
+
+    const tomorrowKey = weekOrder[(idx + 1) % 7];
+    const tomorrowClasses = getEffectiveClassesForDay(tomorrowKey);
+    if (!tomorrowClasses || tomorrowClasses.length === 0) return false;
+
+    const targetCode = normalizeCourseCode(cls.code);
+    const todayInstructors = Array.isArray(cls.instructors) ? cls.instructors : [];
+
+    return tomorrowClasses.some(nextCls => {
+        if (normalizeCourseCode(nextCls.code) !== targetCode) return false;
+        const nextInstructors = Array.isArray(nextCls.instructors) ? nextCls.instructors : [];
+        // Match if either side has no specified instructor, or if they share at least one instructor
+        if (todayInstructors.length === 0 || nextInstructors.length === 0) return true;
+        return todayInstructors.some(inst => nextInstructors.includes(inst));
+    });
+}
+
+function toggleBackToBackHighlight() {
+    highlightBackToBack = !highlightBackToBack;
+    localStorage.setItem('highlight_back_to_back', highlightBackToBack ? 'true' : 'false');
+
+    const b2bToggle = document.getElementById('back-to-back-toggle');
+    if (b2bToggle) {
+        b2bToggle.checked = highlightBackToBack;
+    }
+
     if (currentViewMode === 'daily') renderDaySchedule(currentDayTab);
     else renderWeeklyGrid();
 }
