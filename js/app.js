@@ -893,7 +893,7 @@ function renderDaySchedule(dayKey) {
                         </div>
                         <div>
                             <h3 class="text-sm font-bold text-cream-text dark:text-charcoal-text leading-tight flex items-center gap-1.5">
-                                ${cls.code} &bull; ${cls.name}
+                                ${cls.name ? `${cls.code} &bull; ${cls.name}` : cls.code}
                                 ${isLive ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-live" title="Live ongoing class"></span>` : ''}
                             </h3>
                             <p class="text-xs text-cream-muted dark:text-charcoal-muted mt-1 font-medium">
@@ -1282,10 +1282,18 @@ function toggleVacationMode() {
 }
 
 async function shareDashboard() {
+    const shareUrl = new URL(window.location.href);
+    shareUrl.search = '';
+    if (activeRoutineId) {
+        shareUrl.searchParams.set('r', activeRoutineId);
+    }
+    const parameterizedUrl = shareUrl.toString();
+
+    const routineLabel = currentRoutine && currentRoutine.name ? currentRoutine.name : 'Class Routine Dashboard';
     const shareData = {
-        title: 'Class Routine Dashboard',
-        text: 'Check out this offline-first class schedule tracker.',
-        url: window.location.href
+        title: routineLabel,
+        text: `Check out the ${routineLabel} schedule.`,
+        url: parameterizedUrl
     };
 
     if (navigator.share) {
@@ -1297,7 +1305,7 @@ async function shareDashboard() {
     } else {
         // Fallback to copy to clipboard
         try {
-            await navigator.clipboard.writeText(window.location.href);
+            await navigator.clipboard.writeText(parameterizedUrl);
             alert('Link copied to clipboard!');
         } catch (err) {
             alert('Failed to copy link.');
@@ -1787,7 +1795,7 @@ function openClassModal(dayKey, index) {
     }
 
     // Inject code & title
-    document.getElementById('modal-class-code-name').innerHTML = `${cls.code} &bull; ${cls.name}`;
+    document.getElementById('modal-class-code-name').innerHTML = cls.name ? `${cls.code} &bull; ${cls.name}` : cls.code;
 
     // Inject time and period
     document.getElementById('modal-class-time-period').innerText = `${cls.time} (${cls.period || 'N/A'})`;
@@ -1795,7 +1803,9 @@ function openClassModal(dayKey, index) {
     // Inject location (dynamic room loading shown in popup only, not in feed cards)
     let demographic = "All Students";
     if (cls.group) {
-        demographic = `${cls.group} (Group A: Roll 2409001-030 | Group B: Roll 2409031-060)`;
+        demographic = activeRoutineId === 'ece22'
+            ? `${cls.group} (Group A: Roll 2409001-030 | Group B: Roll 2409031-060)`
+            : cls.group;
     }
     const roomLabel = cls.room || 'ECE-102';
     document.getElementById('modal-class-location').innerHTML = `${roomLabel} &bull; ${demographic}`;
