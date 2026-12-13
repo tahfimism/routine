@@ -85,8 +85,8 @@ const routines = {
             ]
         }
     },
-    "cse22a": {
-        "id": "cse22a",
+    "cse24a": {
+        "id": "cse24a",
         "name": "CSE 2-2 Sec A (KUET)",
         "subtitle": "Khulna University of Engineering & Technology",
         "teacherDirectory": {
@@ -139,8 +139,8 @@ const routines = {
             ]
         }
     },
-    "cse22b": {
-        "id": "cse22b",
+    "cse24b": {
+        "id": "cse24b",
         "name": "CSE 2-2 Sec B (KUET)",
         "subtitle": "Khulna University of Engineering & Technology",
         "teacherDirectory": {
