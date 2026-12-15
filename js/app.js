@@ -396,7 +396,10 @@ window.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault(); // Prevent standard mini-infobar prompt
         deferredPrompt = e;
-        showPwaBanner('android');
+        const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        if (isMobile) {
+            showPwaBanner('android');
+        }
         if (footerInstallBtn) footerInstallBtn.classList.remove('hidden');
     });
 
@@ -1313,6 +1316,7 @@ function isClassRepeatedTomorrow(dayKey, cls) {
     const todayInstructors = Array.isArray(cls.instructors) ? cls.instructors : [];
 
     return tomorrowClasses.some(nextCls => {
+        if ((nextCls.type || '') !== (cls.type || '')) return false;
         if (normalizeCourseCode(nextCls.code) !== targetCode) return false;
         const nextInstructors = Array.isArray(nextCls.instructors) ? nextCls.instructors : [];
         // Match if either side has no specified instructor, or if they share at least one instructor
