@@ -1302,6 +1302,15 @@ function normalizeCourseCode(code) {
     return (code || '').replace(/c$/i, '').trim().toUpperCase();
 }
 
+function groupsOverlap(g1, g2) {
+    if (!g1 || !g2) return true;
+    const a = g1.trim().toLowerCase();
+    const b = g2.trim().toLowerCase();
+    if (a === b) return true;
+    if (a.includes('a/b') || b.includes('a/b')) return true;
+    return false;
+}
+
 function isClassRepeatedTomorrow(dayKey, cls) {
     if (!currentRoutine || !cls || !cls.code) return false;
     const weekOrder = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -1318,6 +1327,7 @@ function isClassRepeatedTomorrow(dayKey, cls) {
     return tomorrowClasses.some(nextCls => {
         if ((nextCls.type || '') !== (cls.type || '')) return false;
         if (normalizeCourseCode(nextCls.code) !== targetCode) return false;
+        if (!groupsOverlap(cls.group, nextCls.group)) return false;
         const nextInstructors = Array.isArray(nextCls.instructors) ? nextCls.instructors : [];
         // Match if either side has no specified instructor, or if they share at least one instructor
         if (todayInstructors.length === 0 || nextInstructors.length === 0) return true;
